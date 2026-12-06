@@ -3,53 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0d">
+<meta name="theme-color" content="#060d1f">
 <meta name="description" content="Portfolio of Kurt Tambis, a student developer building useful websites and applications.">
 <title>Kurt Tambis — Designer & Developer</title>
 <style>
+:root{--bg:#060d1f;--card:#0c1731;--card2:#101f42;--line:#1c2d57;--text:#eef3ff;--muted:#93a4c7;--blue:#3b82f6;--blue2:#60a5fa}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:#0b0b0d;color:#f2f2f4;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6;background-image:radial-gradient(circle at 80% -10%,rgba(59,130,246,.22),transparent 45%)}
+body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;background:rgba(11,11,13,.85);backdrop-filter:blur(10px);border-bottom:1px solid #1d1d22;z-index:10}
+header{position:sticky;top:0;background:rgba(6,13,31,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
 header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
 .logo{font-weight:700;font-size:1.1rem}
-nav a{margin-left:22px;color:#a0a0aa;font-size:.95rem}
+nav a{margin-left:22px;color:var(--muted);font-size:.95rem}
 nav a:hover{color:#fff}
 .hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;padding:90px 0 70px}
 h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;letter-spacing:-.03em;margin-bottom:20px}
-.hero p{color:#a0a0aa;font-size:1.15rem;max-width:34rem;margin-bottom:28px}
-.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:600;border:1px solid #2c2c33;margin-right:10px;margin-bottom:10px}
-.btn.primary{background:#fff;color:#0b0b0d;border-color:#fff}
-.btn:hover{opacity:.85}
-.portrait{width:100%;max-width:340px;aspect-ratio:1;border-radius:24px;object-fit:cover;background:#17171b;justify-self:center}
-section{padding:70px 0;border-top:1px solid #1d1d22}
+.hero p{color:var(--muted);font-size:1.15rem;max-width:34rem;margin-bottom:28px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:600;border:1px solid var(--line);margin-right:10px;margin-bottom:10px;background:transparent;color:var(--text);font-size:1rem;font-family:inherit;cursor:pointer;transition:transform .15s,background .15s}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue2);border-color:var(--blue2)}
+.btn:hover{transform:translateY(-2px)}
+.portrait{width:100%;max-width:340px;aspect-ratio:1;border-radius:28px;object-fit:cover;background:var(--card);border:1px solid var(--line);justify-self:center}
+section{padding:70px 0;border-top:1px solid var(--line)}
 h2{font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.02em;margin-bottom:32px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{background:#141418;border:1px solid #23232a;border-radius:18px;padding:26px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-4px);border-color:#3a3a45}
-.card h3{font-size:1.2rem;margin-bottom:8px}
-.card p{color:#a0a0aa;font-size:.97rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--blue)}
+.card .body{padding:16px 8px 6px}
+.card h3{font-size:1.2rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.97rem;margin-bottom:14px}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span,.skills li{background:#1d1d23;border-radius:999px;padding:4px 14px;font-size:.88rem;color:#d0d0d8}
-.about p{color:#b4b4be;max-width:42rem;margin-bottom:18px}
+.tags span,.skills li{background:var(--card2);border-radius:999px;padding:4px 14px;font-size:.88rem;color:#c9d6f5}
+.preview{background:#08112a;border:1px solid var(--line);border-radius:16px;padding:12px;position:relative}
+.preview .dots{display:flex;gap:5px;margin-bottom:10px}
+.preview .dots i{width:7px;height:7px;border-radius:50%;background:#2a3d6b}
+.preview .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.preview .blk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 8px;border-top:3px solid var(--c)}
+.preview .blk b{display:block;height:6px;border-radius:4px;background:#2c4177;margin-bottom:6px}
+.preview .blk b+b{width:60%;background:#1e2f5c}
+.preview .blk u{display:block;height:12px;border-radius:99px;background:var(--c);margin-top:10px}
+.about p{color:#b4c2e0;max-width:42rem;margin-bottom:18px}
 .about h3{margin:28px 0 14px;font-size:1.1rem}
 .skills{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
-.skills li{border:1px solid #2c2c33;padding:6px 16px}
-.contact p{color:#a0a0aa;margin-bottom:20px}
-.mail{display:block;font-size:clamp(1.1rem,3.5vw,1.6rem);font-weight:600;margin-bottom:22px;word-break:break-word}
-footer{padding:30px 0 50px;color:#6e6e78;font-size:.9rem;border-top:1px solid #1d1d22}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.skills li{border:1px solid var(--line);padding:6px 16px}
+.contact p{color:var(--muted);margin-bottom:20px}
+.mail{display:block;font-size:clamp(1.1rem,3.5vw,1.6rem);font-weight:600;margin-bottom:22px;word-break:break-word;color:var(--blue2)}
+footer{padding:30px 0 50px;color:#6678a0;font-size:.9rem;border-top:1px solid var(--line)}
+.modal{position:fixed;inset:0;background:rgba(2,6,18,.8);display:none;align-items:flex-end;justify-content:center;z-index:50}
 .modal.open{display:flex}
-.box{background:#141418;border:1px solid #2c2c33;border-radius:20px;padding:30px;max-width:480px;width:100%;position:relative}
-.box h3{font-size:1.4rem;margin-bottom:8px}
-.box p{color:#a0a0aa;margin-bottom:16px}
-.box h4{margin-bottom:8px}
-.box ul{margin:0 0 22px 20px;color:#c4c4cc}
-.close{position:absolute;top:14px;right:18px;background:none;border:0;color:#a0a0aa;font-size:1.8rem;cursor:pointer}
-:focus-visible{outline:2px solid #7b98ff;outline-offset:3px}
+.sheet{background:var(--card);border:1px solid var(--blue);border-bottom:0;border-radius:30px 30px 0 0;width:100%;max-width:680px;max-height:92vh;overflow-y:auto;padding:24px 22px 30px;position:relative}
+.sheet .preview{margin-bottom:24px}
+.close{position:absolute;top:34px;right:34px;width:44px;height:44px;border-radius:50%;background:#030816;border:1px solid var(--line);color:#fff;font-size:1.4rem;cursor:pointer;z-index:2;line-height:1}
+.close:hover{background:var(--blue)}
+.sheet h3{font-size:clamp(1.8rem,6vw,2.4rem);letter-spacing:-.02em;margin-bottom:12px}
+.sheet .desc{color:var(--muted);font-size:1.05rem;margin-bottom:24px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
+.meta div{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.meta small{display:block;color:var(--muted);font-size:.85rem}
+.meta strong{font-size:1.05rem}
+.sheet h4{font-size:1.2rem;margin-bottom:10px}
+.sheet ul{margin:0 0 24px 20px;color:#c9d6f5}
+.sheet li{margin-bottom:6px}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:50px 0 40px}.portrait{max-width:240px;order:-1;justify-self:start}nav a{margin-left:14px}}
+@media(min-width:761px){.modal{align-items:center}.sheet{border-radius:30px;border-bottom:1px solid var(--blue)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -75,21 +95,19 @@ footer{padding:30px 0 50px;color:#6e6e78;font-size:.9rem;border-top:1px solid #1
 
   <section id="work">
     <h2>Selected work</h2>
-    <div class="grid">
-      <button class="card" data-title="School Clinic Management System" data-desc="A desktop app for recording student clinic visits, health records and supplies." data-features="Student records|Clinic visit logging|Supplies tracking">
-        <h3>School Clinic Management System</h3>
-        <p>A desktop app for recording student clinic visits, health records and supplies.</p>
-        <div class="tags"><span>Python</span><span>Tkinter</span><span>SQLite</span></div>
+    <!-- EDIT: change the data-... text on each card to your own project details. Separate features with | -->
+    <div class="grid" id="grid">
+      <button class="card" data-color="#3b82f6" data-title="School Clinic Management System" data-desc="A desktop app that helps school clinic staff record student visits, health records and medicine supplies in one place instead of paper logbooks." data-role="Design + development" data-year="2026" data-stack="Python, Tkinter, SQLite" data-platform="Windows desktop" data-features="Student health records|Clinic visit logging|Medicine and supplies tracking|Simple reports">
+        <div class="thumb"></div>
+        <div class="body"><h3>School Clinic Management System</h3><p>Record student clinic visits, health records and supplies.</p><div class="tags"><span>Python</span><span>Tkinter</span><span>SQLite</span></div></div>
       </button>
-      <button class="card" data-title="Personal Portfolio" data-desc="A responsive portfolio website hosted on GitHub Pages." data-features="Responsive design|Project showcase|Contact link">
-        <h3>Personal Portfolio</h3>
-        <p>A responsive portfolio website hosted on GitHub Pages.</p>
-        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      <button class="card" data-color="#22d3ee" data-title="Personal Portfolio" data-desc="A responsive portfolio website that shows my projects, skills and contact details, hosted for free on GitHub Pages." data-role="Design + development" data-year="2026" data-stack="HTML, CSS, JavaScript" data-platform="Web" data-features="Responsive layout|Project popups|Direct email contact|Free hosting on GitHub Pages">
+        <div class="thumb"></div>
+        <div class="body"><h3>Personal Portfolio</h3><p>A responsive portfolio website hosted on GitHub Pages.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
       </button>
-      <button class="card" data-title="Project name" data-desc="Describe what this project does and who it is for." data-features="Feature one|Feature two|Feature three">
-        <h3>Project name</h3>
-        <p>Describe what this project does and who it is for.</p>
-        <div class="tags"><span>SQL</span><span>Java</span></div>
+      <button class="card" data-color="#818cf8" data-title="Project name" data-desc="Describe what this project does and who it is for." data-role="Design + development" data-year="2026" data-stack="SQL, Java" data-platform="Windows desktop" data-features="Feature one|Feature two|Feature three">
+        <div class="thumb"></div>
+        <div class="body"><h3>Project name</h3><p>Describe what this project does and who it is for.</p><div class="tags"><span>SQL</span><span>Java</span></div></div>
       </button>
     </div>
   </section>
@@ -116,10 +134,17 @@ footer{padding:30px 0 50px;color:#6e6e78;font-size:.9rem;border-top:1px solid #1
 <footer><div class="wrap">© 2026 Kurt Tambis. All rights reserved.</div></footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
-  <div class="box">
+  <div class="sheet" id="sheet">
     <button class="close" id="close" aria-label="Close">×</button>
+    <div id="m-preview"></div>
     <h3 id="m-title"></h3>
-    <p id="m-desc"></p>
+    <p class="desc" id="m-desc"></p>
+    <div class="meta">
+      <div><small>Role</small><strong id="m-role"></strong></div>
+      <div><small>Year</small><strong id="m-year"></strong></div>
+      <div><small>Stack</small><strong id="m-stack"></strong></div>
+      <div><small>Platform</small><strong id="m-platform"></strong></div>
+    </div>
     <h4>Key features</h4>
     <ul id="m-list"></ul>
     <a class="btn primary" href="#contact" id="m-cta">Start a similar project →</a>
@@ -127,17 +152,28 @@ footer{padding:30px 0 50px;color:#6e6e78;font-size:.9rem;border-top:1px solid #1
 </div>
 
 <script>
+function previewHTML(color){
+  var b='<div class="blk" style="--c:'+color+'"><b></b><b></b><u></u></div>';
+  return '<div class="preview"><div class="dots"><i></i><i></i><i></i></div><div class="row">'+b+b+b+'</div></div>';
+}
 var modal=document.getElementById('modal');
 document.querySelectorAll('.card').forEach(function(c){
+  c.querySelector('.thumb').innerHTML=previewHTML(c.dataset.color);
   c.addEventListener('click',function(){
+    document.getElementById('m-preview').innerHTML=previewHTML(c.dataset.color);
     document.getElementById('m-title').textContent=c.dataset.title;
     document.getElementById('m-desc').textContent=c.dataset.desc;
+    document.getElementById('m-role').textContent=c.dataset.role;
+    document.getElementById('m-year').textContent=c.dataset.year;
+    document.getElementById('m-stack').textContent=c.dataset.stack;
+    document.getElementById('m-platform').textContent=c.dataset.platform;
     var ul=document.getElementById('m-list');ul.innerHTML='';
     c.dataset.features.split('|').forEach(function(f){var li=document.createElement('li');li.textContent=f;ul.appendChild(li)});
-    modal.classList.add('open');
+    modal.classList.add('open');document.body.classList.add('lock');
+    document.getElementById('sheet').scrollTop=0;
   });
 });
-function closeModal(){modal.classList.remove('open')}
+function closeModal(){modal.classList.remove('open');document.body.classList.remove('lock')}
 document.getElementById('close').onclick=closeModal;
 document.getElementById('m-cta').onclick=closeModal;
 modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
